@@ -19,6 +19,13 @@ export function errorHandler(err, _req, res, _next) {
   if (err?.name === 'ZodError') {
     return res.status(400).json({ error: 'Validation failed', details: err.issues });
   }
+  // Middleware errors that already carry an HTTP status (body-parser JSON
+  // parse errors, express-rate-limit, etc.) must keep their own status.
+  const status = Number(err?.statusCode || err?.status);
+  if (status >= 400 && status < 500) {
+    const message = err.type === 'entity.parse.failed' ? 'Invalid JSON in request body' : err.message;
+    return res.status(status).json({ error: message });
+  }
   console.error('[unhandled]', err);
   res.status(500).json({ error: 'Internal server error' });
 }

@@ -13,11 +13,12 @@ import {
 const RESET_TTL_MS = 30 * 60 * 1000;
 const SALT_ROUNDS = 12;
 
-function issueSession(user, userAgent) {
+async function issueSession(user, userAgent) {
   const jti = newJti();
   const accessToken = signAccessToken(user);
   const refreshToken = signRefreshToken(user, jti);
   user.recordRefreshToken(jti, refreshToken, userAgent);
+  await user.save(); // persist the jti so future refreshes can find it
   return { accessToken, refreshToken };
 }
 
@@ -27,7 +28,7 @@ export async function signup({ email, password, name }, userAgent = '') {
 
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
   const user = await User.create({ email, passwordHash, name });
-  return { user: user.toSafeJSON(), ...issueSession(user, userAgent) };
+  return { user: user.toSafeJSON(), ...(await issueSession(user, userAgent)) };
 }
 
 export async function login({ email, password }, userAgent = '') {
@@ -36,7 +37,7 @@ export async function login({ email, password }, userAgent = '') {
   if (!ok) throw new ApiError(401, 'Invalid email or password');
   if (!user.isActive) throw new ApiError(403, 'This account has been disabled by an administrator');
 
-  return { user: user.toSafeJSON(), ...issueSession(user, userAgent) };
+  return { user: user.toSafeJSON(), ...(await issueSession(user, userAgent)) };
 }
 
 export async function refresh(token, userAgent = '') {
@@ -60,9 +61,9 @@ export async function refresh(token, userAgent = '') {
   }
 
   // Rotation: consume the old token, issue a fresh pair.
+  // (issueSession persists the new jti, which also saves the removal above.)
   user.refreshTokens = user.refreshTokens.filter((t) => t.jti !== payload.jti);
-  const session = issueSession(user, userAgent);
-  await user.save();
+  const session = await issueSession(user, userAgent);
   return { user: user.toSafeJSON(), ...session };
 }
 
