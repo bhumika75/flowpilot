@@ -40,7 +40,6 @@ async function main() {
   // 1. signup
   const s = await call('/signup', { body: { email, password, name: 'Smoke Tester' } });
   check('signup returns 201 + tokens', s.status === 201 && s.json?.accessToken && s.json?.refreshToken, `HTTP ${s.status}`);
-  const firstRefresh = s.json?.refreshToken;
 
   // 2. duplicate signup rejected
   const dup = await call('/signup', { body: { email, password } });
