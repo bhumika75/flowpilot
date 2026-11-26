@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            api/package-lock.json
+            web/package-lock.json
+
+      - name: API - install
+        run: npm ci
+        working-directory: api
+
+      - name: API - lint
+        run: npm run lint
+        working-directory: api
+
+      - name: API - test
+        run: npm test
+        working-directory: api
+
+      - name: Web - install
+        run: npm ci
+        working-directory: web
+
+      - name: Web - lint
+        run: npm run lint
+        working-directory: web
+
+      - name: Web - test
+        run: npm test --if-present
+        working-directory: web
