@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true },
     name: { type: String, trim: true, default: '' },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    plan: { type: String, enum: ['free', 'pro', 'business'], default: 'free' },
     isActive: { type: Boolean, default: true },
 
     // Revocable refresh tokens: one entry per live device/session.
@@ -54,6 +55,7 @@ userSchema.methods.toSafeJSON = function () {
     email: this.email,
     name: this.name,
     role: this.role,
+    plan: this.plan,
     isActive: this.isActive,
     createdAt: this.createdAt,
   };

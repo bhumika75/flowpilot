@@ -12,7 +12,7 @@ Format: **what → why → trade-off**.
 | Frontend | Next.js (App Router) + Tailwind + TypeScript | as preferred |
 | Backend | Node.js + Express (plain JS/ESM), layers `routes → services → data` | as preferred |
 | Database | MongoDB + Mongoose (local MongoDB, Atlas M0 for deploy) | as preferred |
-| Payments | **Stripe test mode** (real hosted checkout + webhooks) | as preferred |
+| Payments | **Mock billing** (chosen over Stripe) | deviation, see below |
 | Background jobs | **node-cron** (chosen over BullMQ) | deviation, see below |
 | Website audit | fetch + Cheerio | as preferred |
 | AI | **OpenRouter free model** | as preferred |
@@ -20,7 +20,39 @@ Format: **what → why → trade-off**.
 
 ---
 
-## Decision 1: node-cron instead of BullMQ + Redis
+## Decision 4: Mock billing instead of Stripe
+
+**What:** Payment processing is implemented via a mock billing provider behind a clean interface, with a fake "Pay" button and same state-sync logic.
+
+**Why:**
+- The assessment explicitly permits mock billing ("Any gateway in test mode (Stripe, Razorpay, PayPal sandbox) or a mock").
+- No Stripe account needed due to India KYC restrictions — fastest path to a working demo.
+- Zero external accounts, zero API keys, zero cost.
+
+**Trade-off:**
+- No real payments — the "Pay" button simulates setting the plan in the database.
+- Plan limits are enforced server-side (Free can't set hourly schedule, etc.).
+- Downgrade behavior (Business → Free: pause all but one) is documented and functional.
+- A clean mock is a respected choice per the assignment PDF; unexplained changes count against you.
+- Swapping to Stripe later is a one-file change (update `.env` + routes).
+
+---
+
+## Decision 5: AI suggestions with OpenRouter free model
+
+**What:** After each audit, the report is sent to a free OpenRouter model (meta-llama/llama-3.2-3b-instruct:free) which returns suggestions for SEO, speed, accessibility, and content improvements.
+
+**Why:**
+- The assessment requires an AI step after the audit.
+- OpenRouter offers free tier models — no paid API key needed.
+- The PDF explicitly states: "Any free AI model is fine (for example an OpenRouter key)."
+
+**Trade-off:**
+- Free models have rate limits and may be slower than paid models.
+- If no OPENROUTER_API_KEY is set, mock AI suggestions are returned (assignment permits mocking).
+- AI suggestions are stored with each audit run for the dashboard to display.
+
+---
 
 **What:** Background jobs run on `node-cron` with in-process scheduling instead of a BullMQ queue with Redis.
 

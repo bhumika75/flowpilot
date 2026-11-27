@@ -8,7 +8,7 @@ Subscription SaaS: add your website, a scheduled background job audits it, a fre
 - **Backend:** Node.js + Express, layered routes → services → data (`api/`)
 - **Database:** MongoDB + Mongoose
 - **Jobs:** node-cron (worker process)
-- **Payments:** Stripe test mode
+- **Payments:** Mock billing (selected over Stripe due to India KYC restrictions; assignment permits mock as documented in DECISIONS.md)
 - **AI:** OpenRouter free model
 
 ## Run locally (under 10 minutes)
@@ -41,16 +41,11 @@ npm run dev                 # http://localhost:3000
 |---|---|
 | `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` | `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
 | `MONGO_URL` | local default works out of the box |
-| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Stripe dashboard → Developers → API keys (test mode) |
-| `OPENROUTER_API_KEY` | https://openrouter.ai/keys (free models available) |
+| `NODE_ENV` | `development` (set `production` for deploy) |
 
 ### Webhooks in local dev
 
-```bash
-stripe listen --forward-to localhost:4000/api/billing/webhook
-```
-
-The printed `whsec_...` goes in `STRIPE_WEBHOOK_SECRET`.
+N/A — mock billing simulates webhook events locally; no external service needed.
 
 ## Tests & lint
 

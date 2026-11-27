@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, clearSession, getSession, type SessionUser } from "@/lib/api";
@@ -75,14 +76,9 @@ export default function DashboardPage() {
             Add your first website and FlowPilot will start auditing it on your plan&apos;s
             schedule.
           </p>
-          <button
-            type="button"
-            disabled
-            title="Coming in the next phase"
-            className="mt-5 cursor-not-allowed rounded-lg bg-indigo-300 px-4 py-2.5 text-sm font-medium text-white"
-          >
-            Add website (coming next)
-          </button>
+          <Link href="/websites/add" className="mt-5">
+            <Button>Add Your First Website</Button>
+          </Link>
         </div>
       </Card>
 
