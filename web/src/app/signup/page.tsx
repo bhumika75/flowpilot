@@ -33,7 +33,11 @@ export default function SignupPage() {
         body: { name, email, password },
       });
       saveSession(res);
-      router.push("/dashboard");
+      if (res.user?.plan === "free") {
+        router.push("/pricing");
+      } else {
+        router.push("/dashboard");
+      }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong");
     } finally {

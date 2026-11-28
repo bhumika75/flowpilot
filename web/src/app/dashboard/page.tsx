@@ -24,6 +24,11 @@ export default function DashboardPage() {
       return;
     }
     setUser(session.user);
+    // Redirect to pricing if user has free plan (no plan selected yet)
+    if (session.user.plan === "free") {
+      router.replace("/pricing");
+      return;
+    }
     setChecking(false);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [router]);

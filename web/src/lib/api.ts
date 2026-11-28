@@ -58,6 +58,7 @@ export type SessionUser = {
   email: string;
   name: string;
   role: "user" | "admin";
+  plan: string;
 };
 
 type Session = { accessToken: string; refreshToken: string; user: SessionUser };

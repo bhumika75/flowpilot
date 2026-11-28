@@ -28,7 +28,11 @@ export default function LoginPage() {
         body: { email, password },
       });
       saveSession(res); // store tokens + user in localStorage
-      router.push("/dashboard"); // client-side navigation (no reload)
+      if (res.user?.plan === "free") {
+        router.push("/pricing"); // client-side navigation (no reload)
+      } else {
+        router.push("/dashboard"); // client-side navigation (no reload)
+      }
     } catch (err) {
       // Show the API's friendly message (e.g. "Invalid email or password")
       setError(err instanceof ApiError ? err.message : "Something went wrong");
