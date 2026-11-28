@@ -71,7 +71,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
               required
               autoComplete="new-password"
             />
-            <Button type="submit" loading={loading}>
+            <Button type="submit" loading={loading} className="w-full">
               Update password
             </Button>
           </form>

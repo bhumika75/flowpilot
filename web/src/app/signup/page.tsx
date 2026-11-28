@@ -87,7 +87,7 @@ export default function SignupPage() {
             required
             autoComplete="new-password"
           />
-          <Button type="submit" loading={loading}>
+          <Button type="submit" loading={loading} className="w-full">
             Create account
           </Button>
         </form>

@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
                 required
                 autoComplete="email"
               />
-              <Button type="submit" loading={loading}>
+              <Button type="submit" loading={loading} className="w-full">
                 Send reset link
               </Button>
             </form>

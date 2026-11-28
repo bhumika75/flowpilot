@@ -74,7 +74,7 @@ export default function LoginPage() {
             required
             autoComplete="current-password"
           />
-          <Button type="submit" loading={loading}>
+          <Button type="submit" loading={loading} className="w-full">
             Log in
           </Button>
         </form>
