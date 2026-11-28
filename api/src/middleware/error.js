@@ -27,6 +27,5 @@ export function errorHandler(err, _req, res, _next) {
     return res.status(status).json({ error: message });
   }
   console.error('[unhandled]', err);
-  // Temporarily include the real message to debug production issues.
-  res.status(500).json({ error: 'Internal server error', debug: err?.message });
+  res.status(500).json({ error: 'Internal server error' });
 }

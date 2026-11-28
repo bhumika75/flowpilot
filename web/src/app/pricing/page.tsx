@@ -91,7 +91,7 @@ export default function PricingPage() {
         </p>
       </section>
 
-      <section className="mt-10 grid gap-4 sm:grid-cols-2">
+      <section className="mt-10 grid gap-4 sm:grid-cols-3">
         {plans.map((plan) => (
           <div
             key={plan.title}
