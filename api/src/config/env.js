@@ -16,5 +16,4 @@ export const env = {
   accessTokenTtl: process.env.ACCESS_TOKEN_TTL || '15m',
   refreshTokenTtlDays: Number(process.env.REFRESH_TOKEN_TTL_DAYS || 7),
   nodeEnv: process.env.NODE_ENV || 'development',
-  adminEmail: process.env.ADMIN_EMAIL || '',
 };

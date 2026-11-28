@@ -18,19 +18,6 @@ export async function connectDb() {
   } catch (err) {
     console.warn('[db] index cleanup skipped:', err.message);
   }
-
-  // Make a designated account admin on boot (for production admin access).
-  if (env.adminEmail) {
-    try {
-      const result = await mongoose.connection.db.collection('users').updateOne(
-        { email: env.adminEmail },
-        { $set: { role: 'admin' } }
-      );
-      console.log(`[db] admin role set for ${env.adminEmail}: matched=${result.matchedCount}`);
-    } catch (err) {
-      console.warn('[db] admin setup skipped:', err.message);
-    }
-  }
 }
 
 export async function disconnectDb() {
