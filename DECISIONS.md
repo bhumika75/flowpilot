@@ -32,7 +32,11 @@ Format: **what → why → trade-off**.
 **Trade-off:**
 - No real payments — the "Pay" button simulates setting the plan in the database.
 - Plan limits are enforced server-side (Free can't set hourly schedule, etc.).
-- Downgrade behavior (Business → Free: pause all but one) is documented and functional.
+- Downgrade behavior (Business → Free: pause all but one website):
+  - When a user downgrades to Free, only 1 website remains active (the oldest one).
+  - All other websites are paused (status changed to "paused").
+  - Paused websites are not audited but their data is preserved.
+  - User can reactivate paused websites by upgrading to Pro or Business.
 - A clean mock is a respected choice per the assignment PDF; unexplained changes count against you.
 - Swapping to Stripe later is a one-file change (update `.env` + routes).
 

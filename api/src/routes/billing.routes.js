@@ -11,6 +11,7 @@ import {
 } from "../services/billing.service.js";
 import { requireAuth } from "../middleware/auth.js";
 import { User } from "../data/models/User.js";
+import { Website } from "../data/models/Website.js";
 
 const router = express.Router();
 
@@ -31,6 +32,23 @@ router.post("/checkout", requireAuth, async (req, res) => {
 
     // Save plan to user document in DB
     await User.findByIdAndUpdate(req.user._id, { plan: body.planName });
+
+    // Handle downgrade: if downgrading to Free, pause all but 1 website
+    if (body.planName === "free") {
+      const websites = await Website.find({
+        _userId: req.user._id,
+        status: "active",
+      }).sort({ createdAt: 1 }); // Keep oldest website active
+
+      if (websites.length > 1) {
+        // Pause all but the first website
+        const websitesToPause = websites.slice(1);
+        await Website.updateMany(
+          { _id: { $in: websitesToPause.map((w) => w._id) } },
+          { status: "paused" }
+        );
+      }
+    }
 
     res.json({
       success: result.success,
