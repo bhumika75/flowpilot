@@ -46,18 +46,10 @@ export function stopCronWorker() {
 }
 
 /**
- * Get the cron expression for a plan
- */
-function getPlanSchedule(plan) {
-  return PLAN_SCHEDULES[plan] || PLAN_SCHEDULES.free;
-}
-
-/**
  * Get the next scheduled time for a plan
  */
 function getNextScheduledTime(plan) {
   const now = new Date();
-  const schedule = getPlanSchedule(plan);
 
   if (plan === "free") {
     // Daily at 2 AM

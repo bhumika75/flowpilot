@@ -25,6 +25,9 @@ export default [
         setInterval: 'readonly',
         clearInterval: 'readonly',
         structuredClone: 'readonly',
+        AbortSignal: 'readonly',
+        TextEncoder: 'readonly',
+        TextDecoder: 'readonly',
       },
     },
     rules: {

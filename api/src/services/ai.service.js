@@ -113,7 +113,7 @@ Respond in a helpful, encouraging tone.`;
  * The assignment explicitly allows mocking services
  */
 function getMockSuggestions(report) {
-  const { overallScore, issues, checks } = report;
+  const { issues, checks } = report;
 
   const suggestions = [
     "## Top Priorities",

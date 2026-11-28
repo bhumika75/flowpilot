@@ -14,7 +14,7 @@ router.get("/", requireAuth, async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(200);
     res.json({ websites });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Failed to fetch websites" });
   }
 });
@@ -81,8 +81,8 @@ router.post("/", requireAuth, async (req, res) => {
     res.status(201).json({
       website,
     });
-  } catch (error) {
-    res.status(400).json({ error: error.message });
+  } catch {
+    res.status(400).json({ error: "Failed to create website" });
   }
 });
 
@@ -97,7 +97,7 @@ router.get("/:id", requireAuth, async (req, res) => {
       return res.status(404).json({ error: "Website not found" });
     }
     res.json({ website });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Failed to fetch website" });
   }
 });
@@ -120,8 +120,8 @@ router.put("/:id", requireAuth, async (req, res) => {
       return res.status(404).json({ error: "Website not found" });
     }
     res.json({ website });
-  } catch (error) {
-    res.status(400).json({ error: error.message });
+  } catch {
+    res.status(400).json({ error: "Failed to update website" });
   }
 });
 
@@ -136,7 +136,7 @@ router.delete("/:id", requireAuth, async (req, res) => {
       return res.status(404).json({ error: "Website not found" });
     }
     res.json({ ok: true });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Failed to delete website" });
   }
 });

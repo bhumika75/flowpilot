@@ -1,8 +1,6 @@
 // Website crawler — fetches homepage + up to 5 internal pages,
 // extracts audit data, scores 0-100, returns structured report
-import { parse as parseUrl } from "node:url";
 import { JSDOM } from "jsdom";
-import dns from "node:dns";
 import { getAISuggestions } from "./ai.service.js";
 
 const HEADERS = {
@@ -178,7 +176,6 @@ function aggregateChecks(pages, robotsTxt = false, sitemapXml = false) {
     issues: [],
   };
 
-  let totalPages = pages.length;
   let successPages = 0;
 
   for (const page of pages) {
@@ -256,7 +253,7 @@ function aggregateChecks(pages, robotsTxt = false, sitemapXml = false) {
 /**
  * Calculate category scores (0-100 each)
  */
-function calculateCategoryScores(checks, pages) {
+function calculateCategoryScores(checks, _pages) {
   const scores = {};
 
   // HTTPS (10 points)

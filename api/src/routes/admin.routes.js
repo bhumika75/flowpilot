@@ -1,6 +1,5 @@
 // Admin routes — only accessible by admin role
 import express from "express";
-import { z } from "zod";
 import { User } from "../data/models/User.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
@@ -14,8 +13,8 @@ router.get("/users", requireAuth, requireRole("admin"), async (_req, res) => {
       .sort({ createdAt: -1 })
       .limit(200);
     res.json({ users });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch users" });
+    } catch {
+      res.status(500).json({ error: "Failed to fetch users" });
   }
 });
 
@@ -31,8 +30,8 @@ router.patch("/users/:id/disable", requireAuth, requireRole("admin"), async (req
       return res.status(404).json({ error: "User not found" });
     }
     res.json({ user });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to disable user" });
+    } catch {
+      res.status(500).json({ error: "Failed to disable user" });
   }
 });
 

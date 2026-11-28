@@ -88,8 +88,8 @@ router.post("/", requireAuth, async (req, res) => {
       audit,
       message: "Audit completed",
     });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+  } catch {
+    res.status(500).json({ error: "Failed to run audit" });
   }
 });
 
@@ -109,7 +109,7 @@ router.get("/", requireAuth, async (req, res) => {
       .limit(100);
 
     res.json({ runs });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Failed to fetch audit runs" });
   }
 });
@@ -127,7 +127,7 @@ router.get("/:id", requireAuth, async (req, res) => {
     }
 
     res.json({ audit });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Failed to fetch audit" });
   }
 });
@@ -145,7 +145,7 @@ router.get("/run/:id", requireAuth, async (req, res) => {
     }
 
     res.json({ run });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Failed to fetch run" });
   }
 });
