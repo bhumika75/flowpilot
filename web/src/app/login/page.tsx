@@ -28,10 +28,12 @@ export default function LoginPage() {
         body: { email, password },
       });
       saveSession(res); // store tokens + user in localStorage
-      if (res.user?.plan === "free") {
-        router.push("/pricing"); // client-side navigation (no reload)
+      if (res.user?.role === "admin") {
+        router.push("/admin"); // admin goes to admin panel
+      } else if (res.user?.plan === "free") {
+        router.push("/pricing"); // free users go to pricing first
       } else {
-        router.push("/dashboard"); // client-side navigation (no reload)
+        router.push("/dashboard"); // paid users go to dashboard
       }
     } catch (err) {
       // Show the API's friendly message (e.g. "Invalid email or password")

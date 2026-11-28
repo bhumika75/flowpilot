@@ -24,12 +24,14 @@ export default function DashboardPage() {
       return;
     }
     setUser(session.user);
-    // Redirect to pricing if user has free plan (no plan selected yet)
-    if (session.user.plan === "free") {
-      router.replace("/pricing");
-      return;
+    // Redirect based on role and plan
+    if (session.user.role === "admin") {
+      router.replace("/admin"); // admins go to admin panel
+    } else if (session.user.plan === "free") {
+      router.replace("/pricing"); // free users go to pricing first
+    } else {
+      setChecking(false); // paid users stay on dashboard
     }
-    setChecking(false);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [router]);
 

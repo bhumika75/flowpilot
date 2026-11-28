@@ -33,10 +33,12 @@ export default function SignupPage() {
         body: { name, email, password },
       });
       saveSession(res);
-      if (res.user?.plan === "free") {
-        router.push("/pricing");
+      if (res.user?.role === "admin") {
+        router.push("/admin"); // admin goes to admin panel
+      } else if (res.user?.plan === "free") {
+        router.push("/pricing"); // free users go to pricing first
       } else {
-        router.push("/dashboard");
+        router.push("/dashboard"); // paid users go to dashboard
       }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong");
