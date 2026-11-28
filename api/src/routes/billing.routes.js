@@ -28,15 +28,17 @@ router.get("/pricing", (req, res) => {
 router.post("/checkout", requireAuth, async (req, res) => {
   const body = z.object({ planName: z.string() }).parse(req.body);
   try {
-    const result = setPlan(req.user._id, body.planName);
+    // Normalize to lowercase (frontend sends "Free", "Pro", "Business")
+    const planName = body.planName.toLowerCase();
+    const result = setPlan(req.user._id, planName);
 
     // Save plan to user document in DB
-    await User.findByIdAndUpdate(req.user._id, { plan: body.planName });
+    await User.findByIdAndUpdate(req.user._id, { plan: planName });
 
     // Handle downgrade: if downgrading to Free, pause all but 1 website
-    if (body.planName === "free") {
+    if (planName === "free") {
       const websites = await Website.find({
-        _userId: req.user._id,
+        userId: req.user._id,
         status: "active",
       }).sort({ createdAt: 1 }); // Keep oldest website active
 
