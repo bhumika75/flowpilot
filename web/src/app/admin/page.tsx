@@ -12,36 +12,20 @@ interface UserRow {
   role: string;
   plan: string;
   isActive: boolean;
-  createdAt: string;
-}
-
-interface Stats {
-  userCount: number;
-  websiteCount: number;
-  runCount: number;
-  planCounts: Array<{ _id: string; count: number }>;
 }
 
 export default function AdminPage() {
   const [users, setUsers] = useState<UserRow[]>([]);
-  const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  async function fetchStats() {
-    try {
-      const token = await getAccessToken();
-      const res: Stats = await api("/api/admin/stats", { method: "GET", token });
-      setStats(res);
-    } catch (err) {
-      console.error("Failed to fetch stats:", err);
-    }
-  }
 
   async function fetchUsers() {
     try {
       const token = await getAccessToken();
-      const res: { users: UserRow[] } = await api("/api/admin/users", { method: "GET", token });
+      const res: { users: UserRow[] } = await api("/api/admin/users", {
+        method: "GET",
+        token,
+      });
       setUsers(res.users || []);
     } catch (err) {
       setError("Failed to load users");
@@ -69,7 +53,6 @@ export default function AdminPage() {
   }
 
   useEffect(() => {
-    fetchStats();
     fetchUsers();
   }, []);
 
@@ -106,7 +89,7 @@ export default function AdminPage() {
             Admin Panel
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Manage users and view platform statistics
+            List users and disable accounts
           </p>
         </div>
         <Link href="/websites" className="px-4 py-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
@@ -114,31 +97,6 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {/* Stats Cards */}
-      {stats && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-sm font-medium text-slate-500 dark:text-slate-400">Total Users</div>
-            <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.userCount}</div>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-sm font-medium text-slate-500 dark:text-slate-400">Total Websites</div>
-            <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.websiteCount}</div>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-sm font-medium text-slate-500 dark:text-slate-400">Total Audits</div>
-            <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.runCount}</div>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-sm font-medium text-slate-500 dark:text-slate-400">Plans</div>
-            <div className="text-2xl font-bold text-slate-900 dark:text-white">
-              {stats.planCounts?.length || 0}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Users Table */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -219,16 +177,6 @@ export default function AdminPage() {
             </tbody>
           </table>
         </div>
-      </div>
-
-      {/* Info */}
-      <div className="mt-8 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
-        <p className="font-medium">Admin Notes:</p>
-        <ul className="list-disc list-inside mt-1 space-y-1">
-          <li>Only users with <code>admin</code> role can access this page.</li>
-          <li>Disabled users cannot log in or use the API.</li>
-          <li>Admin accounts cannot be disabled.</li>
-        </ul>
       </div>
     </main>
   );

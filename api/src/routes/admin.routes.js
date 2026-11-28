@@ -2,8 +2,6 @@
 import express from "express";
 import { z } from "zod";
 import { User } from "../data/models/User.js";
-import { Website } from "../data/models/Website.js";
-import { Run } from "../data/models/Run.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = express.Router();
@@ -35,26 +33,6 @@ router.patch("/users/:id/disable", requireAuth, requireRole("admin"), async (req
     res.json({ user });
   } catch (error) {
     res.status(500).json({ error: "Failed to disable user" });
-  }
-});
-
-// GET /api/admin/stats — get platform statistics (admin only)
-router.get("/stats", requireAuth, requireRole("admin"), async (_req, res) => {
-  try {
-    const userCount = await User.countDocuments();
-    const websiteCount = await Website.countDocuments();
-    const runCount = await Run.countDocuments();
-    const planCounts = await User.aggregate([
-      { $group: { _id: "$plan", count: { $sum: 1 } } },
-    ]);
-    res.json({
-      userCount,
-      websiteCount,
-      runCount,
-      planCounts,
-    });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch stats" });
   }
 });
 
