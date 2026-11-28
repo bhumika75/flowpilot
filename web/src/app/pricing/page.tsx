@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api, getAccessToken } from "@/lib/api";
 
@@ -17,7 +16,7 @@ export default function PricingPage() {
         return;
       }
 
-      const res: { success: boolean; error?: string } = await api(
+      const res: { success: boolean; error?: string; plan?: any } = await api(
         "/api/billing/checkout",
         {
           method: "POST",
@@ -25,20 +24,22 @@ export default function PricingPage() {
           token,
         }
       );
+      console.log("Checkout response:", res);
       if (res.success) {
         router.push("/dashboard");
       } else {
-        alert((res.error || "Error") || "Failed to select plan");
+        alert("Error: " + (res.error || "Failed to select plan"));
       }
-    } catch (err) {
+    } catch (err: any) {
       // 401 = session expired, redirect to login
       if ((err as any)?.status === 401) {
         router.push("/login");
         return;
       }
       alert("Something went wrong. Please try again.");
+      console.error("Select plan error:", err);
     }
-  };
+  }
 
   const plans = [
     {
@@ -112,17 +113,6 @@ export default function PricingPage() {
             </ul>
           </div>
         ))}
-      </section>
-
-      <section className="mt-12">
-        <div className="text-center">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Already have an account?
-            <Link href="/login" className="font-medium text-indigo-600 hover:underline">
-              Log in
-            </Link>
-          </p>
-        </div>
       </section>
     </main>
   );
