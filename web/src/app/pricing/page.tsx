@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { api, getAccessToken } from "@/lib/api";
+import { api, getAccessToken, getSession, saveSession } from "@/lib/api";
 
 export default function PricingPage() {
   const router = useRouter();
@@ -26,6 +26,15 @@ export default function PricingPage() {
       );
       console.log("Checkout response:", res);
       if (res.success) {
+        // Update localStorage session with the new plan so dashboard
+        // doesn't bounce back to /pricing with the stale "free" plan
+        const session = getSession();
+        if (session && res.plan) {
+          saveSession({
+            ...session,
+            user: { ...session.user, plan: res.plan.name.toLowerCase() },
+          });
+        }
         router.push("/dashboard");
       } else {
         alert("Error: " + (res.error || "Failed to select plan"));
