@@ -44,7 +44,7 @@ export default function DashboardPage() {
       /* even if the call fails, we still log out locally */
     }
     clearSession();
-    router.replace("/login");
+    router.replace("/"); // redirect to home page after logout
   }
 
   if (checking) {

@@ -82,8 +82,9 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 px-4 py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-12">
+      {/* Heading + Back link at the very top, above the table */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
             Admin Panel
@@ -92,17 +93,16 @@ export default function AdminPage() {
             List users and disable accounts
           </p>
         </div>
-        <Link href="/websites" className="px-4 py-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+        <Link
+          href="/websites"
+          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-indigo-600 hover:bg-slate-50 dark:border-slate-700 dark:text-indigo-400 dark:hover:bg-slate-800"
+        >
           Back to websites
         </Link>
       </div>
 
+      {/* User table */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-            User Management
-          </h2>
-        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
