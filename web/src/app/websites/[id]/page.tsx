@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { use } from "react";
 import { api, getAccessToken } from "@/lib/api";
 import { Button } from "@/components/ui";
 
@@ -34,9 +33,17 @@ interface AuditResult {
   aiModel?: string;
 }
 
+interface WebsiteData {
+  _id: string;
+  url: string;
+  status: string;
+  createdAt: string;
+  lastRun?: string;
+}
+
 export default function WebsiteDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const [websiteId, setWebsiteId] = useState<string>("");
-  const [website, setWebsite] = useState<any>(null);
+  const [website, setWebsite] = useState<WebsiteData | null>(null);
   const [audits, setAudits] = useState<AuditResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
@@ -51,12 +58,12 @@ export default function WebsiteDetailPage({ params }: { params: Promise<{ id: st
     if (!websiteId) return;
     try {
       const token = await getAccessToken();
-      const res: { website: any } = await api(`/api/websites/${websiteId}`, {
+      const res: { website: WebsiteData } = await api(`/api/websites/${websiteId}`, {
         method: "GET",
         token,
       });
       setWebsite(res.website);
-    } catch (err) {
+    } catch {
       setError("Failed to load website");
     } finally {
       setLoading(false);
@@ -72,7 +79,7 @@ export default function WebsiteDetailPage({ params }: { params: Promise<{ id: st
         token,
       });
       setAudits(res.audits || []);
-    } catch (err) {
+    } catch {
       setError("Failed to load audits");
     } finally {
       setLoading(false);
@@ -96,16 +103,18 @@ export default function WebsiteDetailPage({ params }: { params: Promise<{ id: st
       } else {
         setError(res.error || "Audit failed");
       }
-    } catch (err: any) {
-      setError(err?.error || "Audit failed");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Audit failed");
     } finally {
       setRunning(false);
     }
   }
 
   useEffect(() => {
+    /* eslint-disable-next-line react-hooks/set-state-in-effect */
     fetchWebsite();
     fetchAudits();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [websiteId]);
 
   if (loading || !websiteId) {
@@ -136,6 +145,12 @@ export default function WebsiteDetailPage({ params }: { params: Promise<{ id: st
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-12">
+      {error && (
+        <div role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+          {error}
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>

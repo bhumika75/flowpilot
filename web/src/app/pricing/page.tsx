@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { api, getAccessToken, getSession, saveSession } from "@/lib/api";
+import { api, getAccessToken, getSession, saveSession, ApiError } from "@/lib/api";
+
+type PlanInfo = { name: string };
 
 export default function PricingPage() {
   const router = useRouter();
@@ -16,7 +18,7 @@ export default function PricingPage() {
         return;
       }
 
-      const res: { success: boolean; error?: string; plan?: any } = await api(
+      const res: { success: boolean; error?: string; plan?: PlanInfo } = await api(
         "/api/billing/checkout",
         {
           method: "POST",
@@ -39,9 +41,9 @@ export default function PricingPage() {
       } else {
         alert("Error: " + (res.error || "Failed to select plan"));
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       // 401 = session expired, redirect to login
-      if ((err as any)?.status === 401) {
+      if (err instanceof ApiError && err.status === 401) {
         router.push("/login");
         return;
       }

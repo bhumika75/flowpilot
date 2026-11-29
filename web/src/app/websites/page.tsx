@@ -33,7 +33,7 @@ export default function WebsitesPage() {
         token,
       });
       setWebsites(res.websites || []);
-    } catch (err) {
+    } catch {
       setError("Failed to load websites");
     } finally {
       setLoading(false);
@@ -49,12 +49,13 @@ export default function WebsitesPage() {
         token,
       });
       setWebsites((prev) => prev.filter((w) => w._id !== id));
-    } catch (err) {
+    } catch {
       setError("Failed to delete website");
     }
   }
 
   useEffect(() => {
+    /* eslint-disable-next-line react-hooks/set-state-in-effect */
     fetchWebsites();
   }, []);
 

@@ -27,7 +27,7 @@ export default function AdminPage() {
         token,
       });
       setUsers(res.users || []);
-    } catch (err) {
+    } catch {
       setError("Failed to load users");
     } finally {
       setLoading(false);
@@ -47,12 +47,13 @@ export default function AdminPage() {
           u._id === userId ? { ...u, isActive: false } : u
         )
       );
-    } catch (err) {
+    } catch {
       setError("Failed to disable user");
     }
   }
 
   useEffect(() => {
+    /* eslint-disable-next-line react-hooks/set-state-in-effect */
     fetchUsers();
   }, []);
 

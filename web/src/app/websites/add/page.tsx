@@ -37,8 +37,8 @@ export default function AddWebsitePage() {
       } else {
         setError("Failed to add website");
       }
-    } catch (err: any) {
-      setError(err?.error || err?.message || "Something went wrong");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
       console.error("Add website error:", err);
     } finally {
       setLoading(false);
